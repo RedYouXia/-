@@ -1,0 +1,62 @@
+DATA:
+  FILE = "C:\Users\Mifan\Desktop\研究一数据分析\mplustask.dat";
+
+VARIABLE:
+  NAMES = id sex age IU anxiety PPS SCS time val pro taska;
+  CLUSTER = id;
+  USEVAR =  id IU anxiety scs time val pro taska;
+  WITHIN = time;
+  BETWEEN = IU anxiety scs;
+  MISSING = ALL(-999);
+  LAGGED = taska(1) pro(1);
+
+ANALYSIS:
+  TYPE = TWOLEVEL RANDOM;
+  ESTIMATOR = BAYES;
+  PROC = 2;
+  FBITER = 1000;
+  BSEED = 1028;
+
+MODEL:
+  %WITHIN%
+  PP | pro ON pro&1; 
+  DD | taska ON taska&1;
+  PD | pro ON taska&1; 
+  DP | taska ON pro&1;
+  PT | pro ON time;
+  DT | taska ON time;
+  logv1 | pro;
+  logv2 | taska;
+  %BETWEEN%
+  [PP];
+  [DD];
+  [PD];
+  [DP];
+  [PT];
+  [DT];  
+  [logv1];
+  [logv2];
+  PP;
+  DD;
+  PD;
+  DP;
+  PT;
+  DT;
+  logv1;
+  logv2;
+  pro ON IU;
+  taska ON IU;
+  DD ON IU;
+  PP ON IU;
+  PD ON IU;
+  DP ON IU;
+  PT ON IU;
+  DT ON IU;
+  logv1 ON IU;
+  logv2 ON IU;
+  pro ON anxiety;
+  pro ON scs;
+
+OUTPUT:
+  STANDARDIZED;
+  TECH8;
